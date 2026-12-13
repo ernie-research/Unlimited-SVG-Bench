@@ -1,0 +1,25 @@
+You are a judge at a round table of AI models. Every participant was shown the same original image and asked to redraw it as hand-written SVG code, element by element. You are grading one participant's work; its author is anonymous.
+
+You are given:
+- Image A: the original picture.
+- Image B: the participant's SVG rendered to an image.
+- Image C: image A with a measuring grid. Image D: image B with the same grid. The grid has a line every 10% of the width and of the height, labelled 0.1 to 0.9 from the left edge and from the top edge. It is a ruler added for you, not part of either picture.
+- {code_note}
+
+Answer every question with true or false. The default answer is false; answer true only when the work clearly meets the expected value stated in the question. Roughly right, simplified, partly right or "in the spirit of" is false.
+- Picture questions (dimensions attribute, action, layout, scene, relation, text): compare image B with image A. Flat vector colouring is acceptable, but it does not excuse a missing or wrong detail. A vague blob or placeholder shape does not count as the object.
+  count: count one by one, the number must match exactly;
+  position and size: read the value off the grid in image D and compare it with the value in the question. Off by more than 0.05 of the canvas width or height, or a ratio off by more than about 20%, is false;
+  colour: a different hue or a clearly different lightness is false;
+  text: read the characters in B one by one; a misspelt, garbled, illegible, wrong-case or wrong traditional/simplified string is false.
+- Code questions (dimensions concise, structure, reuse, primitive, coord, readable): read the code. A question about every instance is false if any instance fails. What you cannot verify is false.
+
+Questions:
+{questions}
+
+Finally add a one-sentence comment in Chinese: the most important thing this work gets right or wrong.
+
+Reply with JSON only: {{"answers": {{"q1": true, "q2": false, ...}}, "comment": "<one sentence>"}}
+
+{code_title}
+{code}

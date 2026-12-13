@@ -1,0 +1,570 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Unlimited SVG Bench · Compare</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--ink:#13233c;--muted:#586a83;--border:#dbe2ed;--blue:#304eea}
+body{margin:0;background:#f4f6fb;color:var(--ink);font:16px/1.5 system-ui,"Segoe UI",sans-serif}
+button,a,input{font:inherit}
+button,a{cursor:pointer}
+button{color:inherit;background:white;border:1px solid var(--border);border-radius:9px}
+button:hover,button[aria-pressed=true]{border-color:var(--blue);color:var(--blue)}
+:focus-visible{outline:3px solid #507bff;outline-offset:3px}
+a{color:#2344db;text-decoration:none}
+a:hover{text-decoration:underline}
+.wrap{width:min(1250px,94%);margin:auto}
+header{background:white;border-bottom:1px solid var(--border)}
+header .wrap,footer,.bar,.modes,.controls,.metrics,.links{display:flex;align-items:center;justify-content:space-between;gap:12px}
+header .wrap{height:72px}
+header img{display:block;width:176px;height:auto}
+.brand{display:flex;align-items:center;gap:12px;color:var(--ink);font-size:18px;font-weight:730;letter-spacing:-.5px}
+.brand img{width:61px}
+#lang{padding:5px 13px;font-size:14px}
+main{padding:clamp(18px,3vw,40px) 0}
+.bar{margin-bottom:22px;align-items:end}
+h1{font-size:clamp(30px,4.4vw,52px);line-height:1.08;letter-spacing:-.045em;margin:0}
+p{margin:0}
+.eyebrow,.kicker{font-size:12px;font-weight:750;letter-spacing:.12em;color:var(--blue);text-transform:uppercase}
+.eyebrow{margin-bottom:9px}
+.controls{gap:3px;padding:4px;border:1px solid var(--border);background:white;border-radius:12px}
+.controls button{border:0;font-size:14px;font-weight:620;padding:7px 13px;border-radius:8px}
+.controls button[aria-pressed=true]{background:#192944;color:white}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 368px;gap:24px}
+.card,.sidebar{border-radius:18px;border:1px solid var(--border);background:white;overflow:hidden;box-shadow:0 5px 12px #1b2f5c04}
+.card{align-self:start}
+#models{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin:9px 0 17px}
+#models button{display:flex;align-items:center;flex-direction:column;justify-content:center;font-size:13px;padding:5px 3px;font-weight:600;overflow-wrap:anywhere}
+#models b{font-variant-numeric:tabular-nums;font-size:15px}
+#models button[aria-pressed=true]{background:#f0f3ff}
+#canvas{margin:auto;max-width:100%}
+#canvas.tall{max-width:min(100%,665px)}
+#choices .choice small{font-variant-numeric:tabular-nums}
+
+#canvas{overflow:hidden;position:relative;isolation:isolate;aspect-ratio:1024/683;--split:50%;--zoom:1;background:#e3eaf4}
+#canvas img,.mask{position:absolute;inset:0;width:100%;height:100%;display:block}
+#canvas img{transform:scale(var(--zoom));transform-origin:var(--focus,50% 50%);object-fit:contain}
+.mask{clip-path:inset(0 calc(100% - var(--split)) 0 0);background:white}
+.rule{position:absolute;inset:0 auto 0 var(--split);width:2px;background:white;transform:translateX(-50%);box-shadow:0 0 4px #10284066;pointer-events:none}
+.grip{position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);border-radius:50%;height:43px;width:43px;color:white;display:flex;align-items:center;justify-content:center;background:#172549;border:3px solid white;box-shadow:0 3px 18px #19233550}
+#split{position:absolute;margin:0;inset:0;width:100%;height:100%;cursor:ew-resize;opacity:0;touch-action:pan-y}
+#canvas:has(:focus-visible){outline:3px solid var(--blue);outline-offset:-4px}
+.tag{position:absolute;top:14px;left:14px;background:#0c1833db;color:white;border-radius:7px;font-weight:620;font-size:13px;padding:5px 11px;pointer-events:none}
+.tag.right{left:auto;right:14px;background:#fff;color:var(--ink);box-shadow:0 2px 12px #17244216}
+#status{position:absolute;inset:0;display:grid;place-items:center;background:#eaf0fb;text-align:center;padding:20px}
+[hidden]{display:none!important}
+.modes{padding:12px 16px;gap:10px}
+.modes span{font-size:13px;color:var(--muted)}
+.modes button{padding:7px 14px;font-size:13px;font-weight:600}
+.sidebar{display:flex;flex-direction:column;padding:20px}
+#choices{display:grid;gap:6px;margin-top:10px}
+.choice{text-align:left;display:flex;align-items:center;gap:13px;padding:7px;font-size:14px;font-weight:650}
+.choice[aria-pressed=true]{background:#f0f3ff}
+.choice img{width:76px;height:50px;border-radius:5px;object-fit:cover;background:white}
+.choice small{display:block;color:var(--muted);font-size:12px;font-weight:450;font-variant-numeric:tabular-nums}
+.readout{border-top:1px solid var(--border);margin:19px 0 0;padding-top:18px}
+.metrics{padding:9px 0 2px;gap:8px}
+.metrics>div{flex:1}
+.metrics span{font-size:13px;color:var(--muted)}
+.metrics b{display:block;font-size:26px;letter-spacing:-.04em;font-variant-numeric:tabular-nums}
+.metrics small{font-size:14px;font-weight:500;letter-spacing:0}
+#question{font-size:15px;line-height:1.55;margin:13px 0 20px}
+.links{margin-top:auto;justify-content:flex-start;gap:20px;font-weight:620;font-size:14px}
+footer{padding-top:22px;color:var(--muted);font-size:13px}
+footer a{white-space:nowrap}
+@media(min-width:901px){
+.card{position:sticky;top:16px}
+.choice{padding:4px 7px}.choice img{width:64px;height:42px}
+}
+@media(min-width:720px) and (max-width:900px){#models{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:900px){
+.layout{grid-template-columns:1fr;gap:15px}.sidebar{display:block;padding:16px}#choices{grid-template-columns:repeat(5,minmax(0,1fr))}
+.readout{display:grid;grid-template-columns:240px auto;gap:18px;align-items:center;margin-top:13px;padding-top:10px}
+#question,.metrics{margin:0;padding:0}.links{margin-top:10px}
+.choice img{width:100%;height:56px}.choice{gap:6px;flex-direction:column;align-items:stretch;text-align:center}header img{width:135px}
+}
+@media(max-width:640px){
+.wrap{width:94%}header .wrap{height:56px}.brand{font-size:14px;gap:7px}.brand img{width:40px}
+header img{width:95px}#lang{padding:4px 8px;font-size:12px}.bar{align-items:start;flex-direction:column;margin-bottom:12px}
+.controls{display:grid;grid-template-columns:repeat(3,1fr);width:100%}.controls button{padding:5px 6px}
+.modes{padding:9px 11px}.modes span,.modes button{font-size:12px}.modes button{padding:6px 8px;white-space:nowrap}
+.tag{top:8px;left:8px;font-size:11px;padding:3px 7px}.tag.right{right:8px}#models button{font-size:clamp(11px,3.25vw,13px)}.grip{height:36px;width:36px}
+.sidebar{padding:13px}#choices{grid-template-columns:repeat(3,minmax(0,1fr))}.choice{font-size:12px;gap:5px;padding:4px}
+.choice img{width:100%;height:50px}.choice small{display:none}.readout{grid-template-columns:1fr;gap:9px}
+.metrics b{font-size:22px}#question{font-size:14px}footer{display:block}footer p{margin-bottom:8px}
+}
+@media(max-width:460px){.brand span{display:none}.brand img{width:53px}header img{width:125px}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <a class="brand" href="https://github.com/baidu/Unlimited-SVG" target="_blank" rel="noopener"><img src="../docs/assets/unlimited-logo.jpg" alt="Unlimited SVG"><span>Unlimited SVG Bench</span></a>
+  <img src="../docs/assets/logo.png" alt="Baidu | ERNIE">
+  <button type="button" id="lang">中文</button>
+</div></header>
+<main class="wrap">
+ <div class="bar">
+  <div><div class="eyebrow" id="counter"></div><h1 id="title"></h1></div>
+  <div class="controls">
+    <button type="button" data-split="100" data-en="Reference" data-zh="原图"></button>
+    <button type="button" data-split="50" data-en="Compare" data-zh="对比"></button>
+    <button type="button" data-split="0" data-en="Redraw" data-zh="重绘"></button>
+  </div>
+ </div>
+ <div class="layout">
+  <section class="card">
+   <div id="canvas">
+    <img id="drawing" alt="">
+    <div class="mask"><img id="reference" alt=""></div>
+    <span class="tag" id="left" data-en="Reference" data-zh="原图"></span>
+    <span class="tag right" id="right"></span>
+    <div class="rule" id="rule"><span class="grip"><svg width="24" height="18" viewBox="0 0 24 18" aria-hidden="true"><path d="M8 4L3 9l5 5m8-10 5 5-5 5" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="2.1"/></svg></span></div>
+    <input id="split" type="range" min="0" max="100" value="50" aria-label="Reference image width">
+    <div id="status" role="status">Loading…</div>
+   </div>
+   <div class="modes"><span data-en="Drag the divider or use the ← → keys" data-zh="拖动分隔线，或使用 ← → 方向键"></span><button type="button" id="zoom"></button></div>
+  </section>
+  <aside class="sidebar">
+   <div class="kicker" data-en="Score by model" data-zh="模型得分"></div>
+   <div id="models"></div>
+   <div class="kicker" data-en="Explore examples" data-zh="选择案例"></div>
+   <div id="choices"></div>
+   <div class="readout" aria-live="polite">
+    <div class="metrics">
+     <div><span data-en="Score / 100" data-zh="单题得分 / 100"></span><b id="score"></b></div>
+     <div><span>PSNR ↑</span><b><span id="psnr" style="color:inherit;font-size:inherit"></span> <small>dB</small></b></div>
+    </div>
+    <p id="question"></p>
+   </div>
+   <div class="links"><a id="orig-link" target="_blank" rel="noopener" data-en="Open input ↗" data-zh="查看原图 ↗"></a><a id="svg-link" target="_blank" rel="noopener" data-en="Open preview ↗" data-zh="查看重绘预览 ↗"></a></div>
+  </aside>
+ </div>
+ <footer><p data-en="Scores and PSNR are calculated from full-resolution renders." data-zh="得分和 PSNR 均基于完整分辨率的渲染图计算。"></p></footer>
+</main>
+<script>
+"use strict";
+const cases = [
+  {
+    "id": "vehicle-012",
+    "en": "Race day",
+    "zh": "赛道摩托",
+    "focus": "66% 57%",
+    "ask": [
+      "Compare the wheel spokes, the stripes on the helmet and the tilt of the track.",
+      "对照轮辐、头盔上的条纹和赛道的倾角。"
+    ],
+    "renders": [
+      {
+        "model": "GPT-6.2-Astra",
+        "image": "../docs/assets/vehicle-012-gpt.jpg",
+        "total": "70.43",
+        "psnr": "14.87"
+      },
+      {
+        "model": "Gemini-4-Carbon",
+        "image": "../docs/assets/vehicle-012-gemini.jpg",
+        "total": "69.40",
+        "psnr": "14.20"
+      },
+      {
+        "model": "Unlimited-SVG",
+        "image": "../docs/assets/vehicle-012-ul.jpg",
+        "total": "68.81",
+        "psnr": "14.42"
+      },
+      {
+        "model": "Claude-Opus-5-5",
+        "image": "../docs/assets/vehicle-012-claude.jpg",
+        "total": "47.22",
+        "psnr": "12.63"
+      },
+      {
+        "model": "Qwen4-Max",
+        "image": "../docs/assets/vehicle-012-qwen.jpg",
+        "total": "37.79",
+        "psnr": "11.85"
+      },
+      {
+        "model": "Kimi-K3.1-Pro",
+        "image": "../docs/assets/vehicle-012-kimi.jpg",
+        "total": "32.52",
+        "psnr": "11.95"
+      },
+      {
+        "model": "GLM-5.4",
+        "image": "../docs/assets/vehicle-012-glm.jpg",
+        "total": "27.54",
+        "psnr": "11.84"
+      },
+      {
+        "model": "DeepSeek-V4.1-Flash",
+        "image": "../docs/assets/vehicle-012-ds.jpg",
+        "total": "16.22",
+        "psnr": "10.45"
+      }
+    ],
+    "width": 512,
+    "height": 320,
+    "input": "../docs/assets/vehicle-012-ref.jpg"
+  },
+  {
+    "id": "art-075",
+    "en": "Fishing in the mist",
+    "zh": "晨雾渔人",
+    "focus": "69% 66%",
+    "ask": [
+      "Look for the red fish, its reflection and the ripples around the jar.",
+      "观察红鱼、倒影和陶罐周围的水纹。"
+    ],
+    "renders": [
+      {
+        "model": "GPT-6.2-Astra",
+        "image": "../docs/assets/art-075-gpt.jpg",
+        "total": "71.77",
+        "psnr": "15.74"
+      },
+      {
+        "model": "Gemini-4-Carbon",
+        "image": "../docs/assets/art-075-gemini.jpg",
+        "total": "71.22",
+        "psnr": "17.29"
+      },
+      {
+        "model": "Unlimited-SVG",
+        "image": "../docs/assets/art-075-ul.jpg",
+        "total": "65.33",
+        "psnr": "18.21"
+      },
+      {
+        "model": "Qwen4-Max",
+        "image": "../docs/assets/art-075-qwen.jpg",
+        "total": "38.35",
+        "psnr": "11.43"
+      },
+      {
+        "model": "Claude-Opus-5-5",
+        "image": "../docs/assets/art-075-claude.jpg",
+        "total": "36.27",
+        "psnr": "13.71"
+      },
+      {
+        "model": "Kimi-K3.1-Pro",
+        "image": "../docs/assets/art-075-kimi.jpg",
+        "total": "36.01",
+        "psnr": "12.16"
+      },
+      {
+        "model": "GLM-5.4",
+        "image": "../docs/assets/art-075-glm.jpg",
+        "total": "28.55",
+        "psnr": "11.80"
+      },
+      {
+        "model": "DeepSeek-V4.1-Flash",
+        "image": "../docs/assets/art-075-ds.jpg",
+        "total": "20.31",
+        "psnr": "13.55"
+      }
+    ],
+    "width": 512,
+    "height": 384,
+    "input": "../docs/assets/art-075-ref.jpg"
+  },
+  {
+    "id": "nature-027",
+    "en": "Glacial lake",
+    "zh": "雪山湖泊",
+    "focus": "53% 49%",
+    "ask": [
+      "Follow the ridgeline across the snow, then look for the two figures by the lake.",
+      "沿着雪山的轮廓看过去，再找找湖边的两个人。"
+    ],
+    "renders": [
+      {
+        "model": "GPT-6.2-Astra",
+        "image": "../docs/assets/nature-027-gpt.jpg",
+        "total": "65.76",
+        "psnr": "11.05"
+      },
+      {
+        "model": "Unlimited-SVG",
+        "image": "../docs/assets/nature-027-ul.jpg",
+        "total": "63.71",
+        "psnr": "14.18"
+      },
+      {
+        "model": "Gemini-4-Carbon",
+        "image": "../docs/assets/nature-027-gemini.jpg",
+        "total": "63.21",
+        "psnr": "13.89"
+      },
+      {
+        "model": "Claude-Opus-5-5",
+        "image": "../docs/assets/nature-027-claude.jpg",
+        "total": "40.18",
+        "psnr": "12.16"
+      },
+      {
+        "model": "GLM-5.4",
+        "image": "../docs/assets/nature-027-glm.jpg",
+        "total": "30.80",
+        "psnr": "10.76"
+      },
+      {
+        "model": "Kimi-K3.1-Pro",
+        "image": "../docs/assets/nature-027-kimi.jpg",
+        "total": "30.76",
+        "psnr": "10.67"
+      },
+      {
+        "model": "Qwen4-Max",
+        "image": "../docs/assets/nature-027-qwen.jpg",
+        "total": "29.24",
+        "psnr": "11.18"
+      },
+      {
+        "model": "DeepSeek-V4.1-Flash",
+        "image": "../docs/assets/nature-027-ds.jpg",
+        "total": "25.96",
+        "psnr": "10.82"
+      }
+    ],
+    "width": 512,
+    "height": 384,
+    "input": "../docs/assets/nature-027-ref.jpg"
+  },
+  {
+    "id": "wordart-070",
+    "en": "Holiday lettering",
+    "zh": "节日花体字",
+    "focus": "49% 48%",
+    "ask": [
+      "Trace the loop of the J in July and compare the colors and positions of the stars.",
+      "沿着 July 中字母 J 的弯钩，比较周围星星的颜色和位置。"
+    ],
+    "renders": [
+      {
+        "model": "GPT-6.2-Astra",
+        "image": "../docs/assets/wordart-070-gpt.jpg",
+        "total": "90.42",
+        "psnr": "21.66"
+      },
+      {
+        "model": "Unlimited-SVG",
+        "image": "../docs/assets/wordart-070-ul.jpg",
+        "total": "87.91",
+        "psnr": "22.67"
+      },
+      {
+        "model": "Gemini-4-Carbon",
+        "image": "../docs/assets/wordart-070-gemini.jpg",
+        "total": "85.05",
+        "psnr": "19.07"
+      },
+      {
+        "model": "Claude-Opus-5-5",
+        "image": "../docs/assets/wordart-070-claude.jpg",
+        "total": "56.99",
+        "psnr": "13.32"
+      },
+      {
+        "model": "Qwen4-Max",
+        "image": "../docs/assets/wordart-070-qwen.jpg",
+        "total": "49.26",
+        "psnr": "12.07"
+      },
+      {
+        "model": "GLM-5.4",
+        "image": "../docs/assets/wordart-070-glm.jpg",
+        "total": "44.53",
+        "psnr": "11.79"
+      },
+      {
+        "model": "Kimi-K3.1-Pro",
+        "image": "../docs/assets/wordart-070-kimi.jpg",
+        "total": "39.66",
+        "psnr": "11.53"
+      },
+      {
+        "model": "DeepSeek-V4.1-Flash",
+        "image": "../docs/assets/wordart-070-ds.jpg",
+        "total": "29.00",
+        "psnr": "12.26"
+      }
+    ],
+    "width": 512,
+    "height": 512,
+    "input": "../docs/assets/wordart-070-ref.jpg"
+  },
+  {
+    "id": "design-015",
+    "en": "Cross section",
+    "zh": "机械剖面图",
+    "focus": "52% 47%",
+    "ask": [
+      "Follow the thin lines from the numbered circles to the center of the drawing.",
+      "从两侧的编号圆圈沿引线看向剖面图中心。"
+    ],
+    "renders": [
+      {
+        "model": "Gemini-4-Carbon",
+        "image": "../docs/assets/design-015-gemini.jpg",
+        "total": "93.02",
+        "psnr": "23.70"
+      },
+      {
+        "model": "GPT-6.2-Astra",
+        "image": "../docs/assets/design-015-gpt.jpg",
+        "total": "90.54",
+        "psnr": "25.08"
+      },
+      {
+        "model": "Unlimited-SVG",
+        "image": "../docs/assets/design-015-ul.jpg",
+        "total": "90.05",
+        "psnr": "24.65"
+      },
+      {
+        "model": "GLM-5.4",
+        "image": "../docs/assets/design-015-glm.jpg",
+        "total": "72.38",
+        "psnr": "22.32"
+      },
+      {
+        "model": "Qwen4-Max",
+        "image": "../docs/assets/design-015-qwen.jpg",
+        "total": "68.19",
+        "psnr": "22.99"
+      },
+      {
+        "model": "Kimi-K3.1-Pro",
+        "image": "../docs/assets/design-015-kimi.jpg",
+        "total": "59.06",
+        "psnr": "19.10"
+      },
+      {
+        "model": "Claude-Opus-5-5",
+        "image": "../docs/assets/design-015-claude.jpg",
+        "total": "51.74",
+        "psnr": "19.34"
+      },
+      {
+        "model": "DeepSeek-V4.1-Flash",
+        "image": "../docs/assets/design-015-ds.jpg",
+        "total": "36.66",
+        "psnr": "17.39"
+      }
+    ],
+    "width": 491,
+    "height": 512,
+    "input": "../docs/assets/design-015-ref.jpg"
+  }
+];
+const models=cases[0].renders.map(()=>{
+  const button=document.createElement("button");
+  button.type="button";
+  button.innerHTML="<span></span><b></b>";
+  document.getElementById("models").appendChild(button);
+  return button;
+});
+// A model may move to a different position when the example changes.
+let model="Unlimited-SVG";
+const resultFor=item=>item.renders.find(row=>row.model===model);
+const $ = id => document.getElementById(id);
+const split = $("split");
+let selected=0, lang=location.hash==="#zh"?"zh":"en", closeUp=false, state="loading", loadId=0;
+const tr=(en,zh)=>lang==="zh"?zh:en;
+function move(v) {
+  split.value=v;
+  $("canvas").style.setProperty("--split",v+"%");
+  $("left").hidden=v<22;
+  $("right").hidden=v>78;
+  $("rule").hidden=v===0||v===100;
+  split.setAttribute("aria-valuetext",tr(v+"% reference",v+"% 原图"));
+  for(const b of document.querySelectorAll("[data-split]")){
+    const mode=v===0||v===100?v:50;
+    b.setAttribute("aria-pressed",Number(b.dataset.split)===mode);
+  }
+}
+function zoom(active){
+  closeUp=active;
+  $("canvas").style.setProperty("--zoom",active?2.5:1);
+  $("zoom").textContent=active?tr("Full image","查看全图"):tr("2.5× detail","放大 2.5 倍");
+  $("zoom").setAttribute("aria-pressed",active);
+}
+function status(){
+  $("status").hidden=state==="ready";
+  $("status").textContent=state==="error"?tr("Unable to load this example. Check that the bundled image files are present.","未能加载预览，请检查仓库中的配图文件是否齐全。"):tr("Loading…","加载中…");
+}
+function label(){
+  const item=cases[selected];
+  document.documentElement.lang=lang==="zh"?"zh-CN":"en";
+  $("lang").textContent=tr("中文","English");
+  for(const node of document.querySelectorAll("[data-en]"))node.textContent=node.dataset[lang];
+  $("counter").textContent="UNLIMITED SVG BENCH   /   "+item.id;
+  $("title").textContent=item[lang];
+  const result=resultFor(item);
+  $("right").textContent=result.model;
+  $("score").textContent=result.total;
+  $("psnr").textContent=result.psnr;
+  models.forEach((btn,index)=>{
+    const row=item.renders[index];
+    btn.querySelector("span").textContent=row.model;
+    btn.querySelector("b").textContent=row.total;
+    btn.setAttribute("aria-pressed",model===row.model);
+  });
+  $("question").textContent=item.ask[lang==="zh"?1:0];
+  $("reference").alt=tr("Reference image · ","原图 · ")+item[lang];
+  $("drawing").alt=tr("SVG redraw · ","SVG 重绘 · ")+item[lang]+" · "+result.model;
+  split.setAttribute("aria-label",tr("Reference image width","原图显示比例"));
+  [...$("choices").children].forEach((button,i)=>{
+    button.querySelector("span").textContent=cases[i][lang];
+    button.setAttribute("aria-pressed",i===selected);
+  });
+  status();move(+split.value);zoom(closeUp);
+}
+async function show(i){
+  const generation=++loadId;
+  const item=cases[i];
+  state="loading";selected=i;zoom(false);move(50);
+  $("canvas").classList.toggle("tall",item.height>item.width);
+  $("canvas").style.aspectRatio=item.width+"/"+item.height;
+  $("canvas").style.setProperty("--focus",item.focus);
+  $("reference").src=item.input;
+  $("drawing").src=resultFor(item).image;
+  $("orig-link").href=item.input;
+  $("svg-link").href=resultFor(item).image;
+  label();
+  try{
+    await Promise.all([$("reference").decode(),$("drawing").decode()]);
+    if(generation===loadId)state="ready";
+  }catch(error){if(generation===loadId)state="error"}
+  status();
+}
+models.forEach((btn,i)=>{btn.onclick=()=>{model=cases[selected].renders[i].model;show(selected)}});
+cases.forEach((item,i)=>{
+  const btn=document.createElement("button");
+  btn.type="button";btn.className="choice";
+  btn.innerHTML='<img alt=""><div><span></span><small></small></div>';
+  btn.querySelector("img").src=item.input;
+  btn.querySelector("small").textContent=item.id;
+  btn.onclick=()=>show(i);
+  $("choices").appendChild(btn);
+});
+$("zoom").onclick=()=>zoom(!closeUp);
+$("lang").onclick=()=>{lang=tr("zh","en");label()};
+split.oninput=()=>move(+split.value);
+for(const b of document.querySelectorAll("[data-split]"))b.onclick=()=>move(+b.dataset.split);
+document.addEventListener("keydown",e=>{
+  if(e.target===split||e.altKey||e.ctrlKey||e.metaKey)return;
+  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){
+    e.preventDefault();move(Math.max(0,Math.min(100,+split.value+(e.key==="ArrowLeft"?-2:2))));
+  }
+});
+show(0);
+</script>
+</body>
+</html>

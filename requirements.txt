@@ -1,0 +1,6 @@
+-r requirements-demo.txt
+# tools/fetch_resources.py installs the exact LPIPS wheel and both weight files.
+torch>=2
+torchvision
+scipy
+tqdm

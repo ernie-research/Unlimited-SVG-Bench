@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="400" viewBox="0 0 720 400">
+  <title>A sailboat crossing a sheltered bay</title>
+  <defs>
+    <linearGradient id="sky" x2="0" y2="1">
+      <stop stop-color="#bbd9d3"/><stop offset="1" stop-color="#fff1ce"/>
+    </linearGradient>
+    <linearGradient id="sea" x2="0" y2="1">
+      <stop stop-color="#6abda9"/><stop offset="1" stop-color="#177b7d"/>
+    </linearGradient>
+  </defs>
+  <path fill="url(#sky)" d="M0 0H720V240H0Z"/>
+  <circle fill="#ff9860" cx="465" cy="127" r="72"/>
+  <path fill="#79a6a1" d="M0 112L50 80 141 158 208 131 351 211 480 204 614 121 720 98V245H0Z"/>
+  <path fill="#377676" d="M0 144L141 201 240 197 316 228 507 221 637 175 720 135V261H0Z"/>
+  <path fill="url(#sea)" d="M0 230H720V400H0Z"/>
+  <g id="ripples" stroke-linecap="round" fill="none">
+    <path stroke="#e0de9d" stroke-width="4" d="M433 240h67m-107 12h58m6 0h60m-82 14h59m-44 15h96m-138 20h56m14 0h44m-73 23h34"/>
+    <path stroke="#a0d6c3" stroke-width="3" d="M34 248h137m19 31h57m295-16h87m-506 66h101m95 23h77m126-5h130M62 377h70"/>
+  </g>
+  <g id="boat">
+    <path stroke="#193f48" stroke-width="4" d="M318 294V112"/>
+    <path fill="#fff9e6" d="M310 274H209L310 130Z"/>
+    <path fill="#f86a45" d="M327 138Q380 198 399 276H327Z"/>
+    <path fill="#123e46" d="M204 285H416L389 312H235Z"/>
+    <path stroke="#ffe6af" stroke-width="4" d="M218 288H403"/>
+    <path fill="#12595c" opacity=".6" d="M227 318H403L349 324H275Z"/>
+  </g>
+  <path stroke="#235761" stroke-linecap="round" stroke-width="4" fill="none" d="M155 65q16-2 24 9 9-12 25-13m15 28q9-1 17 8 4-9 15-10"/>
+  <path fill="#10464b" d="M0 270L81 311 111 351 193 400H0ZM720 281L671 308 628 370 556 400H720Z"/>
+</svg>

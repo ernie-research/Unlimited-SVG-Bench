@@ -1,0 +1,32 @@
+{
+  "judge-1": {
+    "base_url": "https://YOUR-GATEWAY.example/v1",
+    "api_key_env": "JUDGE_API_KEY",
+    "model": "YOUR-JUDGE-1",
+    "concurrency": 2
+  },
+  "judge-2": {
+    "base_url": "https://YOUR-GATEWAY.example/v1",
+    "api_key_env": "JUDGE_API_KEY",
+    "model": "YOUR-JUDGE-2",
+    "concurrency": 2
+  },
+  "judge-3": {
+    "base_url": "https://YOUR-GATEWAY.example/v1",
+    "api_key_env": "JUDGE_API_KEY",
+    "model": "YOUR-JUDGE-3",
+    "concurrency": 2
+  },
+  "judge-4": {
+    "base_url": "https://YOUR-GATEWAY.example/v1",
+    "api_key_env": "JUDGE_API_KEY",
+    "model": "YOUR-JUDGE-4",
+    "concurrency": 2
+  },
+  "judge-5": {
+    "base_url": "https://YOUR-GATEWAY.example/v1",
+    "api_key_env": "JUDGE_API_KEY",
+    "model": "YOUR-JUDGE-5",
+    "concurrency": 2
+  }
+}

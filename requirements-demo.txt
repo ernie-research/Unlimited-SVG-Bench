@@ -1,0 +1,4 @@
+resvg_py==0.5.0
+Pillow==11.3.0
+lxml>=5
+numpy
