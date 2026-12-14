@@ -61,7 +61,7 @@ The top row shows the reference image and the three highest-scoring redraws. The
 
 </details>
 
-Open [the comparison tool](examples/compare.html) locally to switch between all eight models and drag the divider across each image.
+After cloning the repository, open `examples/compare.html` in your browser to switch between the eight models and drag the divider across each image.
 
 <a id="image-categories"></a>
 
@@ -149,7 +149,7 @@ python examples/demo.py
 python viewer/server.py --data-dir demo/data --runs-dir demo/runs
 ```
 
-Open the [local viewer](http://127.0.0.1:8765/) to compare two synthetic cases and inspect PSNR.
+Open the URL printed in your terminal to compare two synthetic cases and inspect PSNR.
 
 ## Evaluation
 
@@ -199,4 +199,4 @@ The run directory contains SVGs and renderings in `items/`, per-image scores in 
 python viewer/server.py
 ```
 
-[Viewer guide](viewer/README.md) · [Compare images](http://127.0.0.1:8765/) · [View scores](http://127.0.0.1:8765/?view=scores)
+Open the URL printed in your terminal. See the [viewer guide](viewer/README.md) for filters and keyboard shortcuts.

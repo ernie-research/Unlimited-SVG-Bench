@@ -23,7 +23,7 @@ python -m pip install Pillow==11.3.0
 python viewer/server.py
 ```
 
-打开 [逐题对比](http://127.0.0.1:8765/) 或 [评测成绩](http://127.0.0.1:8765/?view=scores)。按 Ctrl+C 退出。若要选择其他数据、实验目录或端口，可以使用下面的命令。
+在浏览器中打开终端显示的地址，在页面顶部切换「逐题对比」和「评测成绩」。按 Ctrl+C 退出。若要选择其他数据、实验目录或端口，可以使用下面的命令。
 
 ```bash
 python viewer/server.py --data-dir ./data --runs-dir ./runs --port 8766

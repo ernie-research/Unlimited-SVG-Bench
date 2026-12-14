@@ -4,6 +4,6 @@ The Baidu | ERNIE and Unlimited SVG logos come from the [Unlimited SVG repositor
 
 The five comparisons use benchmark items `vehicle-012`, `art-075`, `nature-027`, `wordart-070` and `design-015`. Four real images cover the four groups. On these four images, Unlimited-SVG scored within three points of both GPT-6.2-Astra and Gemini-4-Carbon. The generated fishing scene highlights reflections and ripples. The [leaderboard](../README.md#results) averages all 500 images.
 
-Each case SVG embeds a reference thumbnail and draws the eight model outputs as vector paths, ranked by score on that item. The [interactive comparison](../examples/compare.html) uses separate JPEG previews.
+Each case SVG embeds a reference thumbnail and draws the eight model outputs as vector paths, ranked by score on that item. The local comparison tool in `examples/compare.html` uses separate JPEG previews.
 
 See the [Unlimited SVG gallery](https://unlimited-svg.github.io/#case-gallery) for more examples.

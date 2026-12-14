@@ -65,7 +65,7 @@ Unlimited SVG Bench 评测模型将原图重绘为独立 SVG 的能力。每张�
 
 </details>
 
-在本地打开[对比工具](examples/compare.html)，切换 8 个模型，拖动分隔线查看原图与重绘细节。
+克隆仓库后，用浏览器打开 `examples/compare.html`，即可切换 8 个模型，拖动分隔线查看原图与重绘细节。
 
 <a id="图片类别"></a>
 
@@ -153,7 +153,7 @@ python examples/demo.py
 python viewer/server.py --data-dir demo/data --runs-dir demo/runs
 ```
 
-在[本地面板](http://127.0.0.1:8765/)中对比两组合成样例，查看 PSNR。
+在浏览器中打开终端显示的地址，对比两组合成样例并查看 PSNR。
 
 ## 评测模型
 
@@ -203,4 +203,4 @@ python eval/evaluate.py score "${RUN[@]}"
 python viewer/server.py
 ```
 
-[面板说明](viewer/README.md) · [逐题对比](http://127.0.0.1:8765/) · [评测成绩](http://127.0.0.1:8765/?view=scores)
+在浏览器中打开终端显示的地址。筛选方法和快捷键见[面板说明](viewer/README.md)。
