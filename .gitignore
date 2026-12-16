@@ -33,6 +33,7 @@ reply.txt
 *.svg
 !/examples/harbor.svg
 !/examples/orbit.svg
+!/docs/assets/paper-badge.svg
 !/docs/assets/code-badge.svg
 !/docs/assets/dataset-badge.svg
 !/docs/assets/overview.svg

@@ -95,8 +95,10 @@ class DistributionTest(unittest.TestCase):
             self.assertIn(f'## {heading}\n', text)
             self.assertIn(f'href="#{heading.lower()}"', text)
             news = text.split(f"## {heading}\n", 1)[1].split("\n## ", 1)[0]
-            for host, badge in (("github.com", "code"), ("huggingface.co/datasets", "dataset")):
-                url = "https://" + host + "/ernie-research/Unlimited-SVG-Bench"
+            for target, badge in (("github.com/ernie-research/Unlimited-SVG-Bench", "code"),
+                                  ("huggingface.co/datasets/ernie-research/Unlimited-SVG-Bench", "dataset"),
+                                  ("arxiv.org/pdf/2612.24780", "paper")):
+                url = "https://" + target
                 self.assertIn(f"]({url})", news)
                 path = f"docs/assets/{badge}-badge.svg"
                 self.parse_svg(files[path])
@@ -105,6 +107,19 @@ class DistributionTest(unittest.TestCase):
                     package_source.validate_text(doc, (url + "?message=extra").encode())
                 with self.assertRaises(ValueError):
                     package_source.validate_text("examples/compare.html", url.encode())
+
+    def test_report_citation(self):
+        files = package_source.collect()
+        citations = []
+        for doc, heading in (("README.md", "Citation"), ("README.zh-CN.md", "引用")):
+            text = files[doc].decode()
+            self.assertIn(f'href="#{heading.lower()}"', text)
+            section = text.split(f"## {heading}\n", 1)[1]
+            bibtex = section.split("```bibtex\n", 1)[1].split("```", 1)[0]
+            self.assertIn("eprint={2612.24780}", bibtex)
+            self.assertIn("url={https://" + "arxiv.org/abs/2612.24780}", bibtex)
+            citations.append(bibtex)
+        self.assertEqual(*citations)
 
     def test_unverified_brand_image_is_rejected(self):
         name = "docs/assets/logo.png"
@@ -192,7 +207,7 @@ class DistributionTest(unittest.TestCase):
                 vectors = {n for n in names if n.startswith("docs/assets/") and n.endswith(".svg")}
                 self.assertEqual(images, logos | thumbnails)
                 self.assertTrue(images <= package_source.BINARY_SHA256.keys())
-                badges = {"docs/assets/code-badge.svg", "docs/assets/dataset-badge.svg"}
+                badges = {f"docs/assets/{name}-badge.svg" for name in ("code", "dataset", "paper")}
                 self.assertEqual(vectors, sheets | badges | {"docs/assets/overview.svg", "docs/assets/overview-zh.svg"})
                 for doc, expected in (("README.md", sheets | badges | {"docs/assets/overview.svg"}),
                                       ("README.zh-CN.md", sheets | badges | {"docs/assets/overview-zh.svg"}),

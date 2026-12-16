@@ -9,6 +9,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 NAME = "UnlimitedSVGBench"
 BINARY_SHA256 = {
+    "docs/assets/paper-badge.svg": "0122d64ea540862c2a3059db38233eed65deb4aed2b0c13b40aa4c73bcf53a1f",
     "docs/assets/code-badge.svg": "6b4ffd082f66f3995a35b53d2cfac59cf9b87e82089930605c6a899033e45bac",
     "docs/assets/dataset-badge.svg": "32a0fa09b393a6b66711061d9a2a85de17631ba0f8c6a7740b30a709ddd8b589",
     "docs/assets/logo.png": "e1c533934d3d5abaa1666c8ce858d4f2195b14471c7e3b8f3da772972359652d",
@@ -84,10 +85,12 @@ PRIVATE = re.compile(
     r"|[\w.+-]+@[\w.-]+\.[a-z]{2,})"
 )
 LINK = re.compile(r"(?i)\bhttps?://([\w.@-]+)")
-URL_TOKEN = re.compile(r"""[^\s<>"'\x60)]+""")
+URL_TOKEN = re.compile(r"""[^\s<>"'\x60)}]+""")
 SOURCE_HOSTS = {"127.0.0.1", "www.w3.org", "judge.invalid", "model.invalid", "your-gateway.example"}
 SHOWCASE_FILES = {"README.md", "README.zh-CN.md", "docs/ASSETS.md", "examples/compare.html"}
 README_URLS = {"https://" + path for path in (
+    "arxiv.org/pdf/2612.24780",
+    "arxiv.org/abs/2612.24780",
     "github.com/ernie-research/Unlimited-SVG-Bench",
     "huggingface.co/datasets/ernie-research/Unlimited-SVG-Bench",
 )}

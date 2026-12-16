@@ -7,6 +7,7 @@
 <h1 align="center">Unlimited SVG Bench</h1>
 
 <p align="center">
+  <a href="https://arxiv.org/pdf/2612.24780"><img src="docs/assets/paper-badge.svg" height="26" alt="技术报告 · arXiv:2612.24780" /></a>
   <a href="https://github.com/ernie-research/Unlimited-SVG-Bench"><img src="docs/assets/code-badge.svg" height="26" alt="代码 · GitHub · ernie-research" /></a>
   <a href="https://huggingface.co/datasets/ernie-research/Unlimited-SVG-Bench"><img src="docs/assets/dataset-badge.svg" height="26" alt="数据集 · Hugging Face · ernie-research" /></a>
 </p>
@@ -21,13 +22,15 @@
   <a href="#评测结果">评测结果</a> ·
   <a href="#评分">评分</a> ·
   <a href="#快速体验">快速体验</a> ·
-  <a href="#评测模型">评测模型</a>
+  <a href="#评测模型">评测模型</a> ·
+  <a href="#引用">引用</a>
 </p>
 
 Unlimited SVG Bench 评测模型将原图重绘为独立 SVG 的能力。每张图都有专属的检查项，例如建筑的窗户数量、示意图中的箭头方向。
 
 ## 最新动态
 
+- **2026-12-15** · 我们发布了 [Unlimited SVG 技术报告](https://arxiv.org/pdf/2612.24780)。第 4 节介绍了五个模型如何为 Unlimited SVG Bench 制定逐图评分规则并评估 SVG 重绘结果。
 - **2026-12-13** · Unlimited SVG Bench 提供[评测代码](https://github.com/ernie-research/Unlimited-SVG-Bench)和 [500 张题图及逐题评分规则](https://huggingface.co/datasets/ernie-research/Unlimited-SVG-Bench)。查看 [8 个模型的成绩](#评测结果)和 [5 组案例对比](#评测示例)。
 
 ## 评测示例
@@ -204,3 +207,19 @@ python viewer/server.py
 ```
 
 在浏览器中打开终端显示的地址。筛选方法和快捷键见[面板说明](viewer/README.md)。
+
+## 引用
+
+如果你的研究使用了 Unlimited SVG Bench，请引用我们的[技术报告](https://arxiv.org/abs/2612.24780)。
+
+```bibtex
+@misc{liu2026unlimitedsvgworkstrace,
+      title={Unlimited SVG Works: Trace On - Projection of Visual Worlds into SVG-Anything},
+      author={Fanfan Liu and Youyang Yin and Mingxin Huang and Jinyue Chen and Xin Zhao and Kangheng Lin and Yichen Zhang and Zefeng Zhang and Shuaiyi Nie and Zhenyu Zhang and YY},
+      year={2026},
+      eprint={2612.24780},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2612.24780},
+}
+```

@@ -7,6 +7,7 @@
 <h1 align="center">Unlimited SVG Bench</h1>
 
 <p align="center">
+  <a href="https://arxiv.org/pdf/2612.24780"><img src="docs/assets/paper-badge.svg" height="26" alt="Technical report · arXiv:2612.24780" /></a>
   <a href="https://github.com/ernie-research/Unlimited-SVG-Bench"><img src="docs/assets/code-badge.svg" height="26" alt="Code · GitHub · ernie-research" /></a>
   <a href="https://huggingface.co/datasets/ernie-research/Unlimited-SVG-Bench"><img src="docs/assets/dataset-badge.svg" height="26" alt="Dataset · Hugging Face · ernie-research" /></a>
 </p>
@@ -21,13 +22,15 @@
   <a href="#results">Results</a> ·
   <a href="#scoring">Scoring</a> ·
   <a href="#quick-start">Quick start</a> ·
-  <a href="#evaluation">Evaluation</a>
+  <a href="#evaluation">Evaluation</a> ·
+  <a href="#citation">Citation</a>
 </p>
 
 Unlimited SVG Bench measures how faithfully a model redraws a reference image as a standalone SVG. Each image has its own visual checks, from the number of windows on a building to the direction of arrows in a diagram.
 
 ## News
 
+- **2026-12-15** · We released the [Unlimited SVG technical report](https://arxiv.org/pdf/2612.24780). Section 4 describes how five models helped build the rubrics and score SVG reconstructions for Unlimited SVG Bench.
 - **2026-12-13** · Unlimited SVG Bench pairs [500 images and their rubrics](https://huggingface.co/datasets/ernie-research/Unlimited-SVG-Bench) with [evaluation code](https://github.com/ernie-research/Unlimited-SVG-Bench). Explore [results for eight models](#results) and [five visual comparisons](#benchmark-examples).
 
 ## Benchmark examples
@@ -200,3 +203,19 @@ python viewer/server.py
 ```
 
 Open the URL printed in your terminal. See the [viewer guide](viewer/README.md) for filters and keyboard shortcuts.
+
+## Citation
+
+If you use Unlimited SVG Bench in your research, please cite our [technical report](https://arxiv.org/abs/2612.24780).
+
+```bibtex
+@misc{liu2026unlimitedsvgworkstrace,
+      title={Unlimited SVG Works: Trace On - Projection of Visual Worlds into SVG-Anything},
+      author={Fanfan Liu and Youyang Yin and Mingxin Huang and Jinyue Chen and Xin Zhao and Kangheng Lin and Yichen Zhang and Zefeng Zhang and Shuaiyi Nie and Zhenyu Zhang and YY},
+      year={2026},
+      eprint={2612.24780},
+      archivePrefix={arXiv},
+      primaryClass={cs.CV},
+      url={https://arxiv.org/abs/2612.24780},
+}
+```
