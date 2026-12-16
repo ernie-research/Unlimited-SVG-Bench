@@ -7,21 +7,15 @@
 <h1 align="center">Unlimited SVG Bench</h1>
 
 <p align="center">
-  <a href="https://arxiv.org/pdf/2612.24780"><img src="docs/assets/paper-badge.svg" height="26" alt="Technical report · arXiv:2612.24780" /></a>
-  <a href="https://github.com/ernie-research/Unlimited-SVG-Bench"><img src="docs/assets/code-badge.svg" height="26" alt="Code · GitHub · ernie-research" /></a>
-  <a href="https://huggingface.co/datasets/ernie-research/Unlimited-SVG-Bench"><img src="docs/assets/dataset-badge.svg" height="26" alt="Dataset · Hugging Face · ernie-research" /></a>
-</p>
-
-<p align="center">
-  <a href="https://github.com/baidu/Unlimited-SVG"><img src="docs/assets/model-code-badge.svg" height="26" alt="GitHub · Model code · baidu/Unlimited-SVG" /></a>
-  <a href="https://huggingface.co/baidu/Unlimited-SVG"><img src="docs/assets/model-badge.svg" height="26" alt="Hugging Face · Model · baidu/Unlimited-SVG" /></a>
-  <a href="https://modelscope.cn/models/baidu/Unlimited-SVG"><img src="docs/assets/modelscope-badge.svg" height="26" alt="ModelScope · Model · baidu/Unlimited-SVG" /></a>
-</p>
-
-<p align="center">
-  <a href="https://unlimited-svg.github.io/"><img src="docs/assets/blog-badge.svg" height="26" alt="Blog · Unlimited SVG" /></a>
-  <a href="https://x.com/Baidu_Inc"><img src="docs/assets/twitter-badge.svg" height="26" alt="Twitter · Baidu Inc. (@Baidu_Inc)" /></a>
-  <a href="https://trendshift.io/repositories/390540"><img src="docs/assets/trendshift-badge.svg" height="26" alt="Trendshift · baidu/Unlimited-SVG" /></a>
+  <a href="https://github.com/ernie-research/Unlimited-SVG-Bench"><img src="docs/assets/code-badge.svg" width="140" alt="Code · GitHub · ernie-research" /></a>
+  <a href="https://huggingface.co/datasets/ernie-research/Unlimited-SVG-Bench"><img src="docs/assets/dataset-badge.svg" width="140" alt="Dataset · Hugging Face · ernie-research" /></a>
+  <a href="https://arxiv.org/pdf/2612.24780"><img src="docs/assets/paper-badge.svg" width="140" alt="Technical report · arXiv:2612.24780" /></a>
+  <a href="https://unlimited-svg.github.io/"><img src="docs/assets/blog-badge.svg" width="140" alt="Blog · Unlimited SVG" /></a>
+  <br />
+  <a href="https://github.com/baidu/Unlimited-SVG"><img src="docs/assets/model-code-badge.svg" width="140" alt="GitHub · Model code · baidu/Unlimited-SVG" /></a>
+  <a href="https://huggingface.co/baidu/Unlimited-SVG"><img src="docs/assets/model-badge.svg" width="140" alt="Hugging Face · Model · baidu/Unlimited-SVG" /></a>
+  <a href="https://modelscope.cn/models/baidu/Unlimited-SVG"><img src="docs/assets/modelscope-badge.svg" width="140" alt="ModelScope · Model · baidu/Unlimited-SVG" /></a>
+  <a href="https://x.com/Baidu_Inc"><img src="docs/assets/twitter-badge.svg" width="140" alt="Twitter · Baidu Inc. (@Baidu_Inc)" /></a>
 </p>
 
 <p align="center"><strong>Image-to-SVG evaluation</strong> &nbsp;·&nbsp; 500 images &nbsp;·&nbsp; 4 groups &nbsp;·&nbsp; 15 categories &nbsp;·&nbsp; 22,796 scored checks</p>

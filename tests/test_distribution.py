@@ -24,7 +24,6 @@ BADGES = {
     "modelscope": "modelscope.cn/models/baidu/Unlimited-SVG",
     "blog": "unlimited-svg.github.io/",
     "twitter": "x.com/Baidu_Inc",
-    "trendshift": "trendshift.io/repositories/390540",
 }
 
 
@@ -107,9 +106,12 @@ class DistributionTest(unittest.TestCase):
             self.assertIn(f'href="#{heading.lower()}"', text)
             news = text.split(f"## {heading}\n", 1)[1].split("\n## ", 1)[0]
             self.assertIn("](https://" + "huggingface.co/spaces/akhaliq/Unlimited-SVG-ZeroGPU)", news)
+            header = text.split("</h1>", 1)[1].split("</p>", 1)[0]
+            rows = header.split("<br />")
+            self.assertEqual([row.count("-badge.svg") for row in rows], [4, 4])
             for badge, target in BADGES.items():
                 url = "https://" + target
-                if badge not in ("twitter", "trendshift"):
+                if badge != "twitter":
                     self.assertIn(f"]({url})", news)
                 path = f"docs/assets/{badge}-badge.svg"
                 self.parse_svg(files[path])
