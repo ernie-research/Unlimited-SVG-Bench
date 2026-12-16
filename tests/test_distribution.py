@@ -15,6 +15,17 @@ from tools import package_source, prepare_data
 MODELS = ("GPT-6.2-Astra", "Gemini-4-Carbon", "Unlimited-SVG", "Claude-Opus-5-5",
           "Qwen4-Max", "GLM-5.4", "Kimi-K3.1-Pro", "DeepSeek-V4.1-Flash")
 SVG = "{http://www.w3.org/2000/svg}"
+BADGES = {
+    "code": "github.com/ernie-research/Unlimited-SVG-Bench",
+    "dataset": "huggingface.co/datasets/ernie-research/Unlimited-SVG-Bench",
+    "paper": "arxiv.org/pdf/2612.24780",
+    "model-code": "github.com/baidu/Unlimited-SVG",
+    "model": "huggingface.co/baidu/Unlimited-SVG",
+    "modelscope": "modelscope.cn/models/baidu/Unlimited-SVG",
+    "blog": "unlimited-svg.github.io/",
+    "twitter": "x.com/Baidu_Inc",
+    "trendshift": "trendshift.io/repositories/390540",
+}
 
 
 class DistributionTest(unittest.TestCase):
@@ -95,18 +106,19 @@ class DistributionTest(unittest.TestCase):
             self.assertIn(f'## {heading}\n', text)
             self.assertIn(f'href="#{heading.lower()}"', text)
             news = text.split(f"## {heading}\n", 1)[1].split("\n## ", 1)[0]
-            for target, badge in (("github.com/ernie-research/Unlimited-SVG-Bench", "code"),
-                                  ("huggingface.co/datasets/ernie-research/Unlimited-SVG-Bench", "dataset"),
-                                  ("arxiv.org/pdf/2612.24780", "paper")):
+            self.assertIn("](https://" + "huggingface.co/spaces/akhaliq/Unlimited-SVG-ZeroGPU)", news)
+            for badge, target in BADGES.items():
                 url = "https://" + target
-                self.assertIn(f"]({url})", news)
+                if badge not in ("twitter", "trendshift"):
+                    self.assertIn(f"]({url})", news)
                 path = f"docs/assets/{badge}-badge.svg"
                 self.parse_svg(files[path])
                 self.assertEqual(text.count(f'<a href="{url}"><img src="{path}"'), 1)
                 with self.assertRaises(ValueError):
                     package_source.validate_text(doc, (url + "?message=extra").encode())
-                with self.assertRaises(ValueError):
-                    package_source.validate_text("examples/compare.html", url.encode())
+                if url not in package_source.SHOWCASE_URLS:
+                    with self.assertRaises(ValueError):
+                        package_source.validate_text("examples/compare.html", url.encode())
 
     def test_report_citation(self):
         files = package_source.collect()
@@ -207,7 +219,7 @@ class DistributionTest(unittest.TestCase):
                 vectors = {n for n in names if n.startswith("docs/assets/") and n.endswith(".svg")}
                 self.assertEqual(images, logos | thumbnails)
                 self.assertTrue(images <= package_source.BINARY_SHA256.keys())
-                badges = {f"docs/assets/{name}-badge.svg" for name in ("code", "dataset", "paper")}
+                badges = {f"docs/assets/{name}-badge.svg" for name in BADGES}
                 self.assertEqual(vectors, sheets | badges | {"docs/assets/overview.svg", "docs/assets/overview-zh.svg"})
                 for doc, expected in (("README.md", sheets | badges | {"docs/assets/overview.svg"}),
                                       ("README.zh-CN.md", sheets | badges | {"docs/assets/overview-zh.svg"}),

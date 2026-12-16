@@ -12,6 +12,18 @@
   <a href="https://huggingface.co/datasets/ernie-research/Unlimited-SVG-Bench"><img src="docs/assets/dataset-badge.svg" height="26" alt="Dataset · Hugging Face · ernie-research" /></a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/baidu/Unlimited-SVG"><img src="docs/assets/model-code-badge.svg" height="26" alt="GitHub · Model code · baidu/Unlimited-SVG" /></a>
+  <a href="https://huggingface.co/baidu/Unlimited-SVG"><img src="docs/assets/model-badge.svg" height="26" alt="Hugging Face · Model · baidu/Unlimited-SVG" /></a>
+  <a href="https://modelscope.cn/models/baidu/Unlimited-SVG"><img src="docs/assets/modelscope-badge.svg" height="26" alt="ModelScope · Model · baidu/Unlimited-SVG" /></a>
+</p>
+
+<p align="center">
+  <a href="https://unlimited-svg.github.io/"><img src="docs/assets/blog-badge.svg" height="26" alt="Blog · Unlimited SVG" /></a>
+  <a href="https://x.com/Baidu_Inc"><img src="docs/assets/twitter-badge.svg" height="26" alt="Twitter · Baidu Inc. (@Baidu_Inc)" /></a>
+  <a href="https://trendshift.io/repositories/390540"><img src="docs/assets/trendshift-badge.svg" height="26" alt="Trendshift · baidu/Unlimited-SVG" /></a>
+</p>
+
 <p align="center"><strong>Image-to-SVG evaluation</strong> &nbsp;·&nbsp; 500 images &nbsp;·&nbsp; 4 groups &nbsp;·&nbsp; 15 categories &nbsp;·&nbsp; 22,796 scored checks</p>
 
 <p align="center">
@@ -30,8 +42,12 @@ Unlimited SVG Bench measures how faithfully a model redraws a reference image as
 
 ## News
 
-- **2026-12-15** · We released the [Unlimited SVG technical report](https://arxiv.org/pdf/2612.24780). Section 4 describes how five models helped build the rubrics and score SVG reconstructions for Unlimited SVG Bench.
+- **2026-12-16** · The [Unlimited SVG team](https://github.com/baidu/Unlimited-SVG#release) introduced Unlimited SVG Bench. It uses 22,796 questions to check how faithfully models redraw 500 images across 15 categories.
+- **2026-12-16** · Our [technical report](https://arxiv.org/pdf/2612.24780) is available on [arXiv](https://arxiv.org/abs/2612.24780). Section 4 explains how five models helped build the rubrics and score SVG reconstructions.
 - **2026-12-13** · Unlimited SVG Bench pairs [500 images and their rubrics](https://huggingface.co/datasets/ernie-research/Unlimited-SVG-Bench) with [evaluation code](https://github.com/ernie-research/Unlimited-SVG-Bench). Explore [results for eight models](#results) and [five visual comparisons](#benchmark-examples).
+- **2026-12-01** · [AK](https://x.com/_akhaliq) and Hugging Face released an [interactive demo](https://huggingface.co/spaces/akhaliq/Unlimited-SVG-ZeroGPU). Upload an image to try Unlimited SVG in your browser.
+- **2026-12-01** · The [ModelScope community](https://github.com/modelscope) made Unlimited SVG available on [ModelScope](https://modelscope.cn/models/baidu/Unlimited-SVG).
+- **2026-12-01** · We released [Unlimited SVG](https://github.com/baidu/Unlimited-SVG), a model that redraws images as editable SVGs with 0.5B active parameters per token. Download the weights from [Hugging Face](https://huggingface.co/baidu/Unlimited-SVG) or explore examples on the [project blog](https://unlimited-svg.github.io/).
 
 ## Benchmark examples
 

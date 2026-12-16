@@ -12,6 +12,18 @@
   <a href="https://huggingface.co/datasets/ernie-research/Unlimited-SVG-Bench"><img src="docs/assets/dataset-badge.svg" height="26" alt="数据集 · Hugging Face · ernie-research" /></a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/baidu/Unlimited-SVG"><img src="docs/assets/model-code-badge.svg" height="26" alt="GitHub · 模型代码 · baidu/Unlimited-SVG" /></a>
+  <a href="https://huggingface.co/baidu/Unlimited-SVG"><img src="docs/assets/model-badge.svg" height="26" alt="Hugging Face · 模型 · baidu/Unlimited-SVG" /></a>
+  <a href="https://modelscope.cn/models/baidu/Unlimited-SVG"><img src="docs/assets/modelscope-badge.svg" height="26" alt="ModelScope · 模型 · baidu/Unlimited-SVG" /></a>
+</p>
+
+<p align="center">
+  <a href="https://unlimited-svg.github.io/"><img src="docs/assets/blog-badge.svg" height="26" alt="博客 · Unlimited SVG" /></a>
+  <a href="https://x.com/Baidu_Inc"><img src="docs/assets/twitter-badge.svg" height="26" alt="Twitter · 百度 (@Baidu_Inc)" /></a>
+  <a href="https://trendshift.io/repositories/390540"><img src="docs/assets/trendshift-badge.svg" height="26" alt="Trendshift · baidu/Unlimited-SVG 模型仓库" /></a>
+</p>
+
 <p align="center"><strong>图像转 SVG 评测</strong> &nbsp;·&nbsp; 500 张图 &nbsp;·&nbsp; 4&nbsp;大类 &nbsp;·&nbsp; 15&nbsp;个子类 &nbsp;·&nbsp; 22,796 个计分项</p>
 
 <p align="center">
@@ -30,8 +42,12 @@ Unlimited SVG Bench 评测模型将原图重绘为独立 SVG 的能力。每张�
 
 ## 最新动态
 
-- **2026-12-15** · 我们发布了 [Unlimited SVG 技术报告](https://arxiv.org/pdf/2612.24780)。第 4 节介绍了五个模型如何为 Unlimited SVG Bench 制定逐图评分规则并评估 SVG 重绘结果。
+- **2026-12-16** · [Unlimited SVG 团队](https://github.com/baidu/Unlimited-SVG#release)正式介绍了 Unlimited SVG Bench。基准覆盖 15 个类别的 500 张图片，通过 22,796 个问题评估 SVG 对原图细节的还原程度。
+- **2026-12-16** · [技术报告](https://arxiv.org/pdf/2612.24780)已在 [arXiv](https://arxiv.org/abs/2612.24780) 发布。第 4 节介绍了五个模型如何共同制定逐图评分规则并评估 SVG 重绘结果。
 - **2026-12-13** · Unlimited SVG Bench 提供[评测代码](https://github.com/ernie-research/Unlimited-SVG-Bench)和 [500 张题图及逐题评分规则](https://huggingface.co/datasets/ernie-research/Unlimited-SVG-Bench)。查看 [8 个模型的成绩](#评测结果)和 [5 组案例对比](#评测示例)。
+- **2026-12-01** · [AK](https://x.com/_akhaliq) 与 Hugging Face 推出了[在线演示](https://huggingface.co/spaces/akhaliq/Unlimited-SVG-ZeroGPU)，上传图片即可体验图像转 SVG。
+- **2026-12-01** · [ModelScope 社区](https://github.com/modelscope)将 Unlimited SVG 上架至 [ModelScope](https://modelscope.cn/models/baidu/Unlimited-SVG)。
+- **2026-12-01** · [Unlimited SVG](https://github.com/baidu/Unlimited-SVG) 模型发布，每个词元仅激活 5 亿个参数，可将图片重绘为可编辑的 SVG。可从 [Hugging Face](https://huggingface.co/baidu/Unlimited-SVG) 下载权重，在[项目博客](https://unlimited-svg.github.io/)查看示例。
 
 ## 评测示例
 

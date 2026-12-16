@@ -36,6 +36,12 @@ reply.txt
 !/docs/assets/paper-badge.svg
 !/docs/assets/code-badge.svg
 !/docs/assets/dataset-badge.svg
+!/docs/assets/model-code-badge.svg
+!/docs/assets/model-badge.svg
+!/docs/assets/modelscope-badge.svg
+!/docs/assets/blog-badge.svg
+!/docs/assets/twitter-badge.svg
+!/docs/assets/trendshift-badge.svg
 !/docs/assets/overview.svg
 !/docs/assets/overview-zh.svg
 *.png
